@@ -26,6 +26,7 @@ import CustomerProfile from './pages/Customer/CustomerProfile';
 
 // Shared
 import LoadingSpinner from './components/LoadingSpinner';
+import InstallPWA from './components/InstallPWA';
 
 const ProtectedRoute = ({ children, allowedRole }) => {
   const { isAuthenticated, userRole, loadingAuth } = useAuth();
@@ -142,6 +143,7 @@ function App() {
             }}
           />
           <AppRoutes />
+          <InstallPWA />
         </Router>
       </AuthProvider>
     </ThemeProvider>

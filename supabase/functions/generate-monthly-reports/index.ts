@@ -289,7 +289,8 @@ Deno.serve(async (req) => {
         quantity:      o.quantity,
         unit_price:    parseFloat(o.unit_price),
         total_price:   parseFloat(o.total_price),
-        empty_returned: o.empty_bottles_returned || 0
+        empty_returned: o.empty_bottles_returned || 0,
+        created_at:    o.created_at
       }))
 
       const { data: report, error: reportError } = await supabaseClient

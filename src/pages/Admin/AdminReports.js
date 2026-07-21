@@ -107,7 +107,8 @@ const AdminReports = () => {
             quantity: o.quantity,
             unit_price: parseFloat(o.unit_price),
             total_price: parseFloat(o.total_price),
-            payment_status: o.payment_status
+            payment_status: o.payment_status,
+            created_at: o.created_at
           }));
 
           // 3. Upsert monthly report — preserve payment status correctly

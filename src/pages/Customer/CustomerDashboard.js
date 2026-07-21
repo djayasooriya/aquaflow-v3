@@ -349,7 +349,10 @@ const CustomerDashboard = () => {
                                 <div className="li-icon"><i className="bx bx-water" /></div>
                                 <div>
                                   <div className="li-name">{item.product_name || item.name || 'Water Product'}</div>
-                                  <div className="li-qty">Qty: {item.quantity} × {fmtLKR(item.unit_price)}</div>
+                                  <div className="li-qty">
+                                    Qty: {item.quantity} × {fmtLKR(item.unit_price)}
+                                    {item.created_at && ` • ${new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`}
+                                  </div>
                                 </div>
                               </div>
                               <div className="li-amount">{fmtLKR(item.total_price || item.amount)}</div>

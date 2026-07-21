@@ -347,12 +347,16 @@ const CustomerDashboard = () => {
                             <div key={idx} className="line-item">
                               <div className="li-left">
                                 <div className="li-icon"><i className="bx bx-water" /></div>
-                                <div>
+                              <div>
                                   <div className="li-name">{item.product_name || item.name || 'Water Product'}</div>
                                   <div className="li-qty">
                                     Qty: {item.quantity} × {fmtLKR(item.unit_price)}
-                                    {item.created_at && ` • ${new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`}
                                   </div>
+                                  {item.created_at && (
+                                    <div style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: 600, marginTop: 3 }}>
+                                      📅 {new Date(item.created_at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
+                                    </div>
+                                  )}
                                 </div>
                               </div>
                               <div className="li-amount">{fmtLKR(item.total_price || item.amount)}</div>

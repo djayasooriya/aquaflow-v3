@@ -290,7 +290,7 @@ const AdminBottles = () => {
                       ) : (
                         <div className="bt-order-list">
                           <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 80px 80px 80px', gap: 16, padding: '0 6px', marginBottom: 6 }}>
-                            <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Date</div>
+                            <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Bottle Took Date</div>
                             <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Product</div>
                             <div style={{ fontSize: '10px', fontWeight: 700, color: '#3F8CFF', textTransform: 'uppercase', letterSpacing: '0.5px', textAlign: 'center' }}>Delivered</div>
                             <div style={{ fontSize: '10px', fontWeight: 700, color: '#10B981', textTransform: 'uppercase', letterSpacing: '0.5px', textAlign: 'center' }}>Returned</div>
@@ -301,7 +301,8 @@ const AdminBottles = () => {
                             return (
                               <div key={o.id} className="bt-order-item" style={{ gridTemplateColumns: '120px 1fr 80px 80px 80px' }}>
                                 <div>
-                                  <div className="bt-order-date">{new Date(o.created_at).toLocaleDateString('en-LK', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                                  <div className="bt-order-date" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{new Date(o.created_at).toLocaleDateString('en-LK', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                                  <div style={{ fontSize: '10px', color: 'var(--text-secondary)', fontWeight: 600, marginTop: 2 }}>Bottle Took</div>
                                 </div>
                                 <div className="bt-order-product">
                                   {o.products?.name || 'Water Bottle'} {o.products?.size_litres ? `(${o.products.size_litres}L)` : ''}

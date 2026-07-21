@@ -125,19 +125,7 @@ const AdminRevenue = () => {
     }
   };
 
-  const handleSendAllReminders = async () => {
-    if (unpaidReports.length === 0) return toast.info('No outstanding payments.');
-    const toastId = toast.loading('Sending reminders for all outstanding payments...');
-    try {
-      const { error } = await supabase.functions.invoke('generate-monthly-reports');
-      if (error) throw error;
-      toast.success('All reminders successfully sent!', { id: toastId });
-      fetchRevenue();
-    } catch (err) {
-      toast.error(err.message || 'Failed to send reminders.', { id: toastId });
-      console.error(err);
-    }
-  };
+
 
   return (
     <>
@@ -261,9 +249,6 @@ const AdminRevenue = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <i className="bx bx-error-circle" style={{ color: '#FF5A5F' }} /> Outstanding Payments
             </div>
-            <button className="btn-primary" onClick={handleSendAllReminders}>
-              <i className="bx bx-mail-send" /> Send All Reminders
-            </button>
           </div>
           <table>
             <thead>

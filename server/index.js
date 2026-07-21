@@ -224,7 +224,7 @@ const monthlyReportHTML = (customerName, monthName, year, report) => {
     <p style="font-size: 14px; color: #9a3412; margin-bottom: 16px; line-height: 1.6;">
       Your balance of <strong>LKR ${parseFloat(report.total_amount_due).toFixed(2)}</strong> is due. Please log in to make a payment or contact your delivery agent.
     </p>
-    <a href="#" style="display: inline-block; background: linear-gradient(135deg, #ea580c, #c2410c); color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-size: 14px; font-weight: 700;">Pay Now →</a>
+    <a href="https://aquaflow-v3.vercel.app/dashboard" style="display: inline-block; background: linear-gradient(135deg, #ea580c, #c2410c); color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-size: 14px; font-weight: 700;">Pay Now →</a>
   </div>
   ` : `
   <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #6ee7b7; border-radius: 14px; padding: 20px; margin-bottom: 24px; text-align: center;">
@@ -234,7 +234,7 @@ const monthlyReportHTML = (customerName, monthName, year, report) => {
   `}
 
   <div style="text-align: center;">
-    <a href="#" style="display: inline-block; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 700;">View Full Report →</a>
+    <a href="https://aquaflow-v3.vercel.app/dashboard" style="display: inline-block; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 700;">View Full Report →</a>
   </div>
 `);
 };
@@ -249,7 +249,7 @@ const broadcastHTML = (customerName, subject, message) => emailWrapper(`
   </div>
 
   <div style="text-align: center; margin-bottom: 8px;">
-    <a href="#" style="display: inline-block; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 700;">Visit My Dashboard →</a>
+    <a href="https://aquaflow-v3.vercel.app/dashboard" style="display: inline-block; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 15px; font-weight: 700;">Visit My Dashboard →</a>
   </div>
 
   <div class="divider"></div>

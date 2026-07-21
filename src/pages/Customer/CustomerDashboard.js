@@ -76,29 +76,20 @@ const CustomerDashboard = () => {
 
   useEffect(() => { fetchReportsAndPurchases(); }, [fetchReportsAndPurchases]);
 
-  // Monthly report-based stats
+  // Monthly report-based stats (used for the banner)
   const outstanding = reports.filter(r => r.payment_status === 'unpaid');
   const latestOutstanding = outstanding[0];
-  const totalReportsDue = outstanding.reduce((a, r) => a + parseFloat(r.total_amount_due || 0), 0);
-  const totalPaid = reports.filter(r => r.payment_status === 'paid').reduce((a, r) => a + parseFloat(r.total_amount_due || 0), 0);
 
-  // Build a set of year-month keys that are already covered by a monthly report
-  // so we don't double-count those orders as outstanding at the order level.
-  const reportedMonthKeys = new Set(reports.map(r => `${r.year}-${r.month}`));
-
-  // Order-based stats — only count orders NOT already covered by a monthly report
+  // Order-based stats (True source of truth for totals)
   const allPendingOrders = purchases.filter(p => p.payment_status === 'pending');
-  const pendingOrders = allPendingOrders.filter(p => {
-    const d = new Date(p.created_at);
-    const key = `${d.getFullYear()}-${d.getMonth() + 1}`;
-    return !reportedMonthKeys.has(key); // exclude orders whose month has a report
-  });
+  
+  // For the secondary banner, we can just use all pending orders
+  const pendingOrders = allPendingOrders;
   const pendingOrdersTotal = pendingOrders.reduce((a, p) => a + parseFloat(p.total_price || 0), 0);
   const paidOrdersTotal = purchases.filter(p => p.payment_status === 'paid').reduce((a, p) => a + parseFloat(p.total_price || 0), 0);
 
-  // Source of truth: prefer monthly report totals; fall back to unreported pending orders
-  const totalDue = totalReportsDue > 0 ? totalReportsDue : pendingOrdersTotal;
-  const displayPaid = totalPaid > 0 ? totalPaid : paidOrdersTotal;
+  const totalDue = pendingOrdersTotal;
+  const displayPaid = paidOrdersTotal;
   const totalBottles = purchases.reduce((a, p) => a + p.quantity, 0);
 
   // Bottle tracking stats

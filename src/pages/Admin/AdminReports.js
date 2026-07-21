@@ -92,6 +92,7 @@ const AdminReports = () => {
 
           const total_bottles_purchased = orders.reduce((sum, o) => sum + o.quantity, 0);
           const total_empty_bottles_returned = orders.reduce((sum, o) => sum + o.empty_bottles_returned, 0);
+          // eslint-disable-next-line no-unused-vars
           const total_amount_due = orders.reduce((sum, o) => sum + parseFloat(o.total_price), 0);
 
           // ✅ FIX: Determine payment_status based on actual order payment statuses.

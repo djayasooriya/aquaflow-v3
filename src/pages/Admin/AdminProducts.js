@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import toast from 'react-hot-toast';
 
+// eslint-disable-next-line no-unused-vars
 const fmtLKR = (v) => `LKR ${parseFloat(v || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 })}`;
 
 const EMPTY_FORM = { name: '', size_litres: '', price: '', stock_quantity: '', is_active: true };

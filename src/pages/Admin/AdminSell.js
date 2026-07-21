@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 
 const fmtLKR = (v) => `LKR ${parseFloat(v || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 })}`;
 
+// eslint-disable-next-line no-unused-vars
 const BottleIcon = ({ size }) => {
   const lit = parseFloat(size || 0);
   if (lit >= 15) {
